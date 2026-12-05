@@ -4,7 +4,7 @@
 Package.resolved
 
 # Build artifacts
-dist/
+/dist/
 *.dmg
 *.zip
 *.app

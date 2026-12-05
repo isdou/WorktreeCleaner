@@ -22,14 +22,17 @@ if [[ ! -f "$MCP_BIN" ]]; then
 fi
 
 echo "📦 Installing Antigravity plugin to $PLUGIN_DIR..."
-mkdir -p "$PLUGIN_DIR/bin" "$PLUGIN_DIR/dist" "$PLUGIN_DIR/assets" "$PLUGIN_DIR/skills/worktree-cleaner"
+rm -rf "$PLUGIN_DIR/bin"
+mkdir -p "$PLUGIN_DIR/scripts" "$PLUGIN_DIR/dist" "$PLUGIN_DIR/assets" "$PLUGIN_DIR/skills/worktree-cleaner"
 
 cp "$REPO_DIR/antigravity-plugin/plugin.json" "$PLUGIN_DIR/plugin.json"
 cp "$REPO_DIR/antigravity-plugin/mcp_config.json" "$PLUGIN_DIR/mcp_config.json"
+cp "$REPO_DIR/antigravity-plugin/README.md" "$PLUGIN_DIR/README.md"
 cp "$REPO_DIR/antigravity-plugin/assets/logo.svg" "$PLUGIN_DIR/assets/logo.svg"
 cp "$REPO_DIR/antigravity-plugin/skills/worktree-cleaner/SKILL.md" "$PLUGIN_DIR/skills/worktree-cleaner/SKILL.md"
-cp "$MCP_BIN" "$PLUGIN_DIR/bin/WorktreeCleanerMCP"
-chmod +x "$PLUGIN_DIR/bin/WorktreeCleanerMCP"
+cp "$REPO_DIR/antigravity-plugin/scripts/run-mcp.sh" "$PLUGIN_DIR/scripts/run-mcp.sh"
+cp "$MCP_BIN" "$PLUGIN_DIR/scripts/WorktreeCleanerMCP"
+chmod +x "$PLUGIN_DIR/scripts/run-mcp.sh" "$PLUGIN_DIR/scripts/WorktreeCleanerMCP"
 cp "$REPO_DIR/mcp-app/dist/worktree-cleaner-app.html" "$PLUGIN_DIR/dist/worktree-cleaner-app.html"
 
 # 尝试使用本机开发者证书签名，若无则回退 ad-hoc
@@ -45,10 +48,10 @@ if [[ -z "$SIGN_IDENTITY" ]]; then
 fi
 
 if [[ "$SIGN_IDENTITY" == "-" ]]; then
-  codesign --force --sign - "$PLUGIN_DIR/bin/WorktreeCleanerMCP" >/dev/null 2>&1 || true
+  codesign --force --sign - "$PLUGIN_DIR/scripts/WorktreeCleanerMCP" >/dev/null 2>&1 || true
 else
-  codesign --force --options runtime --sign "$SIGN_IDENTITY" "$PLUGIN_DIR/bin/WorktreeCleanerMCP" >/dev/null 2>&1 \
-    || codesign --force --sign - "$PLUGIN_DIR/bin/WorktreeCleanerMCP" >/dev/null 2>&1 \
+  codesign --force --options runtime --sign "$SIGN_IDENTITY" "$PLUGIN_DIR/scripts/WorktreeCleanerMCP" >/dev/null 2>&1 \
+    || codesign --force --sign - "$PLUGIN_DIR/scripts/WorktreeCleanerMCP" >/dev/null 2>&1 \
     || true
 fi
 
