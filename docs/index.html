@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worktree Cleaner — macOS 原生 Git Worktree 巡检与安全清理工具 | Antigravity MCP App</title>
+    <meta name="description" content="专为 AI 编程代理（Codex、Claude Code、Cursor、Trae、Antigravity）打造的 macOS 14+ 原生 Liquid Glass Git Worktree 巡检与安全清理工具，内置 Antigravity MCP App：4 级安全分级、lsof 活跃进程锁、.env 忽略文件保护、仅瘦身编译缓存与废纸篓优先可撤销删除。" />
+    <meta name="keywords" content="WorktreeCleaner,Git worktree 清理,macOS Git 工具,Codex worktrees,Claude Code worktrees,Antigravity MCP App,Liquid Glass,Swift 6,磁盘空间清理" />
+    <link rel="canonical" href="https://worktree.isdou.dev/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://worktree.isdou.dev/" />
+    <link rel="alternate" hreflang="en" href="https://worktree.isdou.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://worktree.isdou.dev/" />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Worktree Cleaner · isdou" />
+    <meta property="og:title" content="Worktree Cleaner — macOS 原生 Git Worktree 巡检与安全清理工具 | Antigravity MCP App" />
+    <meta property="og:description" content="专为 AI 编程代理（Codex、Claude Code、Cursor、Trae、Antigravity）打造的 macOS 14+ 原生 Liquid Glass Git Worktree 巡检与安全清理工具，内置 Antigravity MCP App：4 级安全分级、lsof 活跃进程锁、.env 忽略文件保护、仅瘦身编译缓存与废纸篓优先可撤销删除。" />
+    <meta property="og:url" content="https://worktree.isdou.dev/" />
+    <meta property="og:image" content="https://colab.isdou.dev/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Worktree Cleaner — macOS 原生 Git Worktree 巡检与安全清理工具 | Antigravity MCP App" />
+    <meta name="twitter:description" content="专为 AI 编程代理（Codex、Claude Code、Cursor、Trae、Antigravity）打造的 macOS 14+ 原生 Liquid Glass Git Worktree 巡检与安全清理工具，内置 Antigravity MCP App：4 级安全分级、lsof 活跃进程锁、.env 忽略文件保护、仅瘦身编译缓存与废纸篓优先可撤销删除。" />
+    <meta name="twitter:image" content="https://colab.isdou.dev/hero.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <style>:root { --brand-accent: #2563eb; --brand-accent-strong: #1d4ed8; }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://worktree.isdou.dev/#software",
+      "name": "Worktree Cleaner",
+      "alternateName": [
+        "WorktreeCleaner",
+        "worktree-cleaner",
+        "Worktree Cleaner MCP App"
+      ],
+      "description": "专为 AI 编程代理（Codex、Claude Code、Cursor、Trae、Antigravity）打造的 macOS 14+ 原生 Liquid Glass Git Worktree 巡检与安全清理工具，内置 Antigravity MCP App：4 级安全分级、lsof 活跃进程锁、.env 忽略文件保护、仅瘦身编译缓存与废纸篓优先可撤销删除。",
+      "url": "https://worktree.isdou.dev/",
+      "downloadUrl": "https://github.com/isdou/WorktreeCleaner/releases",
+      "softwareVersion": "1.0.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS 14+",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "license": "https://github.com/isdou/WorktreeCleaner/blob/main/LICENSE",
+      "featureList": [
+        "自动发现 + 孤儿目录对账: 扫描常见代码目录及 ~/.codex/worktrees、~/.claude/worktrees、~/.cursor/worktrees、~/.trae-cn/worktrees，连主仓已删的断链 worktree 和无 .git 残留都能找到。",
+        "上下文记忆召回（What Changed）: 只读读取 Codex（state_5.sqlite）与 Claude Code（projects/*.jsonl）会话标题，同时检查 Squash/Rebase 等价合并（git cherry）与 GitHub PR 状态。",
+        "四层防误删 + 仅瘦身编译缓存: lsof 进程占用锁、24h 活跃冷却期、.env / *.pem / *.sqlite 重要忽略文件一键备份至主仓、废纸篓优先撤销，还支持只清 node_modules/.next/.build 保留全部源码。"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://isdou.com/#chaselyn",
+        "name": "Chaselyn",
+        "alternateName": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://isdou.com/#isdou",
+        "name": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "sameAs": [
+        "https://github.com/isdou/WorktreeCleaner"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://worktree.isdou.dev/#install",
+      "name": "在 macOS 上安装 Worktree Cleaner 与 Antigravity 插件",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "下载 Apple 公证安装包",
+          "text": "前往 GitHub Releases 下载 WorktreeCleaner.dmg（Universal Apple Silicon & Intel）拖入 /Applications。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "或启用 Antigravity MCP App",
+          "text": "使用仓库中的 antigravity-plugin 目录挂载至 ~/.gemini/config/plugins/worktree-cleaner，直接在对话中打开可视化清理面板。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://worktree.isdou.dev/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "删除操作可撤销吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "所有本地目录清理默认移入 macOS 废纸篓并执行 git worktree prune，而非不可逆的 rm -rf；远程分支删除默认关闭且排除 main/master/develop/production 等受保护分支。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "只想清硬盘空间、不想删还没写完的分支怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使用「仅瘦身编译缓存（Slim Build Caches Only）」，只把 node_modules、.next、.build、target、DerivedData、.venv 移入废纸篓，100% 保留源码与未提交改动。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些 AI 编程工具产生的 worktree？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "原生覆盖 Codex、Claude Code、Cursor、Trae 与 Antigravity，以及常见开发目录下的标准和断链 Git worktree。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./"><img src="./logo.svg" alt="Worktree Cleaner Logo" /><span>Worktree Cleaner</span></a>
+        <nav class="nav" aria-label="主导航">
+          <a class="hide-sm" href="#features">核心能力</a>
+          <a class="hide-sm" href="#specs">功能清单</a>
+          <a class="hide-sm" href="#install">快速安装</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://github.com/isdou/WorktreeCleaner">GitHub</a>
+          <a class="lang-pill" href="./en/">EN</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-badge">macOS 14+ · Swift 6 · Antigravity MCP App · MIT 开源</div>
+        <h1>看清每个 AI Worktree 到底改了什么，再安心清理</h1>
+        <p class="subtitle">Codex、Claude Code、Cursor 与 Trae 跑几天并行开发就能悄悄吃掉 10–50 GB 硬盘。Worktree Cleaner 用原生 macOS 界面与 Antigravity MCP App 还原上下文、标出风险、一键瘦身缓存或安全移入废纸篓。</p>
+
+        <div class="install-box">
+          <code class="install-cmd" id="install-cmd">git clone https://github.com/isdou/WorktreeCleaner.git &amp;&amp; cd WorktreeCleaner &amp;&amp; ./scripts/build_app.sh --universal --dmg</code>
+          <button class="btn btn-primary" type="button" id="copy-btn">复制安装命令</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/isdou/WorktreeCleaner">GitHub</a>
+          
+          <a class="btn btn-ghost" href="./llms.txt">llms.txt</a>
+          <a class="btn btn-ghost" href="https://isdou.dev/">isdou.dev</a>
+        </div>
+
+        
+      </section>
+
+      <section id="features">
+        <h2>四层安全护栏，告别误删焦虑</h2>
+        <p class="section-lead">完整闭环：还原上下文 → 分级评估风险 → 瘦身 / 提交推送 / 备份 .env → 移入废纸篓可随时撤销。</p>
+        <div class="cards-3">
+          <article class="card"><h3>自动发现 + 孤儿目录对账</h3><p>扫描常见代码目录及 ~/.codex/worktrees、~/.claude/worktrees、~/.cursor/worktrees、~/.trae-cn/worktrees，连主仓已删的断链 worktree 和无 .git 残留都能找到。</p></article>
+          <article class="card"><h3>上下文记忆召回（What Changed）</h3><p>只读读取 Codex（state_5.sqlite）与 Claude Code（projects/*.jsonl）会话标题，同时检查 Squash/Rebase 等价合并（git cherry）与 GitHub PR 状态。</p></article>
+          <article class="card"><h3>四层防误删 + 仅瘦身编译缓存</h3><p>lsof 进程占用锁、24h 活跃冷却期、.env / *.pem / *.sqlite 重要忽略文件一键备份至主仓、废纸篓优先撤销，还支持只清 node_modules/.next/.build 保留全部源码。</p></article>
+        </div>
+      </section>
+
+      <section id="specs">
+        <h2>四级安全分类与 MCP 工具</h2>
+        <p class="section-lead">同时提供 Apple 公证的 macOS 原生 App（Universal Apple Silicon &amp; Intel）与 Antigravity SEP-1865 MCP App 插件。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>分级 / MCP 工具</th><th>判定标准 / 能力</th><th>默认策略</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>🟢 Safe（安全可清）</td><td>工作区干净且已合并至默认分支（含 Squash/Rebase 与已合 PR），且过冷却期</td><td>支持一键全选安全项</td></tr>
+              <tr><td>🟠 Review（需复核）</td><td>工作区干净但未合并、处于 24h 冷却期内或存在未推送提交</td><td>人工确认后再清理</td></tr>
+              <tr><td>🔴 Active / Dirty</td><td>存在未提交改动、未跟踪文件，或 lsof 检测到活跃进程占用目录</td><td>支持一键 Commit &amp; Push 或自动备份提交</td></tr>
+              <tr><td>⚪ Ghost（幽灵元数据）</td><td>物理目录已不存在但 Git 仍残留 worktree 元数据</td><td>一键执行 git worktree prune</td></tr>
+              <tr><td>MCP: scan_worktrees / get_worktree_diff</td><td>在 Antigravity 内扫描所有代理 worktree、测算可回收空间与查看 Diff</td><td>支持 inline 卡片与侧边栏交互面板</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>安装方式（macOS 14+）</h2>
+        <p class="section-lead">支持 Apple Silicon 与 Intel，带 Developer ID 签名与 Apple Notarization 公证；也可从 Swift 6 源码构建。</p>
+        <div class="card">
+          <h3>方式一：直接下载公证 DMG（推荐）</h3><div class="code-block">open https://github.com/isdou/WorktreeCleaner/releases/latest</div>
+          <h3>方式二：从源码编译（Xcode 16+ / Swift 6.0+）</h3><div class="code-block">git clone https://github.com/isdou/WorktreeCleaner.git
+cd WorktreeCleaner
+swift test &amp;&amp; ./scripts/build_app.sh --universal --dmg</div>
+          <p>在 Antigravity 中可直接说：「打开 Worktree Cleaner 扫描我本机所有 AI 代理的 Git worktree」。</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题（FAQ）</h2>
+        <div class="faq-list">
+          <article class="faq-item"><h3>删除操作可撤销吗？</h3><p>所有本地目录清理默认移入 macOS 废纸篓并执行 git worktree prune，而非不可逆的 rm -rf；远程分支删除默认关闭且排除 main/master/develop/production 等受保护分支。</p></article>
+          <article class="faq-item"><h3>只想清硬盘空间、不想删还没写完的分支怎么办？</h3><p>使用「仅瘦身编译缓存（Slim Build Caches Only）」，只把 node_modules、.next、.build、target、DerivedData、.venv 移入废纸篓，100% 保留源码与未提交改动。</p></article>
+          <article class="faq-item"><h3>支持哪些 AI 编程工具产生的 worktree？</h3><p>原生覆盖 Codex、Claude Code、Cursor、Trae 与 Antigravity，以及常见开发目录下的标准和断链 Git worktree。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 <a href="https://isdou.com/">isdou (Chaselyn)</a> · Worktree Cleaner (MIT)</span>
+        <div class="footer-links">
+          <a href="./en/">English</a>
+          <a href="https://github.com/isdou/WorktreeCleaner">GitHub</a>
+          
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./llms-full.txt">llms-full.txt</a>
+          <a href="./sitemap.xml">sitemap.xml</a>
+          <a href="https://isdou.dev/">isdou.dev</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy-btn');
+      const cmd = document.getElementById('install-cmd')?.textContent?.trim() || '';
+      btn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => (btn.textContent = '复制安装命令'), 1800);
+        } catch {
+          btn.textContent = '请手动复制';
+        }
+      });
+    </script>
+  </body>
+</html>

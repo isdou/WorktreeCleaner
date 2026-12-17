@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worktree Cleaner — Native macOS Git Worktree Inspector &amp; Safe Cleaner | Antigravity MCP App</title>
+    <meta name="description" content="Native macOS 14+ Liquid Glass inspector and safe cleaner for Git worktrees left behind by Codex, Claude Code, Cursor, Trae, and Antigravity — with 4-tier safety classification, lsof process locks, .env backup, build-cache slimming, Trash-first undo, and an Antigravity MCP App." />
+    <meta name="keywords" content="WorktreeCleaner,Git worktree cleaner,macOS developer tool,Codex worktrees,Claude Code worktrees,Cursor worktrees,Antigravity MCP App,Swift 6,Liquid Glass" />
+    <link rel="canonical" href="https://worktree.isdou.dev/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://worktree.isdou.dev/" />
+    <link rel="alternate" hreflang="en" href="https://worktree.isdou.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://worktree.isdou.dev/" />
+    <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:site_name" content="Worktree Cleaner · isdou" />
+    <meta property="og:title" content="Worktree Cleaner — Native macOS Git Worktree Inspector &amp; Safe Cleaner | Antigravity MCP App" />
+    <meta property="og:description" content="Native macOS 14+ Liquid Glass inspector and safe cleaner for Git worktrees left behind by Codex, Claude Code, Cursor, Trae, and Antigravity — with 4-tier safety classification, lsof process locks, .env backup, build-cache slimming, Trash-first undo, and an Antigravity MCP App." />
+    <meta property="og:url" content="https://worktree.isdou.dev/en/" />
+    <meta property="og:image" content="https://colab.isdou.dev/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Worktree Cleaner — Native macOS Git Worktree Inspector &amp; Safe Cleaner | Antigravity MCP App" />
+    <meta name="twitter:description" content="Native macOS 14+ Liquid Glass inspector and safe cleaner for Git worktrees left behind by Codex, Claude Code, Cursor, Trae, and Antigravity — with 4-tier safety classification, lsof process locks, .env backup, build-cache slimming, Trash-first undo, and an Antigravity MCP App." />
+    <meta name="twitter:image" content="https://colab.isdou.dev/hero.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>:root { --brand-accent: #2563eb; --brand-accent-strong: #1d4ed8; }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://worktree.isdou.dev/en/#software",
+      "name": "Worktree Cleaner",
+      "alternateName": [
+        "WorktreeCleaner",
+        "worktree-cleaner",
+        "Worktree Cleaner MCP App"
+      ],
+      "description": "Native macOS 14+ Liquid Glass inspector and safe cleaner for Git worktrees left behind by Codex, Claude Code, Cursor, Trae, and Antigravity — with 4-tier safety classification, lsof process locks, .env backup, build-cache slimming, Trash-first undo, and an Antigravity MCP App.",
+      "url": "https://worktree.isdou.dev/en/",
+      "downloadUrl": "https://github.com/isdou/WorktreeCleaner/releases",
+      "softwareVersion": "1.0.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS 14+",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "license": "https://github.com/isdou/WorktreeCleaner/blob/main/LICENSE",
+      "featureList": [
+        "Auto-Discovery & Orphan Reconciliation: Scans common dev roots plus ~/.codex/worktrees, ~/.claude/worktrees, ~/.cursor/worktrees, and ~/.trae-cn/worktrees — catching broken worktrees and .git-less leftovers missed by git worktree list.",
+        "\"What Changed\" Context Recall: Reads Codex (state_5.sqlite, read-only) and Claude Code (projects/*.jsonl) task titles alongside base-branch diffs, git cherry squash/rebase merge equivalence, and GitHub PR status.",
+        "Process Locks, .env Guard & Cache Slimming: Blocks removal while live processes hold cwd (lsof), protects ignored .env/*.pem/*.sqlite files with one-click backup, and lets you slim node_modules/.next/.build without touching source files."
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://isdou.com/#chaselyn",
+        "name": "Chaselyn",
+        "alternateName": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://isdou.com/#isdou",
+        "name": "isdou",
+        "url": "https://isdou.com/"
+      },
+      "sameAs": [
+        "https://github.com/isdou/WorktreeCleaner"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://worktree.isdou.dev/en/#install",
+      "name": "Install Worktree Cleaner on macOS",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Download notarized DMG",
+          "text": "Download WorktreeCleaner.dmg (Universal Apple Silicon & Intel) from GitHub Releases and drag into /Applications."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Enable Antigravity MCP App",
+          "text": "Use the bundled antigravity-plugin folder to inspect and clean worktrees directly inside Antigravity."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://worktree.isdou.dev/en/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is cleanup reversible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Removed local worktrees are moved to macOS Trash (never irreversible rm -rf) and pruned cleanly; remote branch deletion is opt-in and excludes protected branches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reclaim disk space without deleting active branches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. \"Slim Build Caches Only\" moves node_modules, .next, .build, target, DerivedData, and .venv to Trash while leaving 100% of source files and uncommitted edits untouched."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI coding agents are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automatically discovers worktrees from Codex, Claude Code, Cursor, Trae, and Antigravity, plus standard and orphaned Git worktrees."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./"><img src="../logo.svg" alt="Worktree Cleaner Logo" /><span>Worktree Cleaner</span></a>
+        <nav class="nav" aria-label="Main Navigation">
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#specs">Capabilities</a>
+          <a class="hide-sm" href="#install">Install</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://github.com/isdou/WorktreeCleaner">GitHub</a>
+          <a class="lang-pill" href="../">中文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-badge">macOS 14+ · Swift 6 · Antigravity MCP App · MIT</div>
+        <h1>See What Each AI Worktree Built Before Cleaning It Up</h1>
+        <p class="subtitle">Parallel coding agents (Codex, Claude Code, Cursor, Trae) silently pile up 10–50+ GB of hidden Git worktrees. Worktree Cleaner recalls task context, grades risk across 4 safety layers, slims caches, and moves stale trees to macOS Trash.</p>
+
+        <div class="install-box">
+          <code class="install-cmd" id="install-cmd">git clone https://github.com/isdou/WorktreeCleaner.git &amp;&amp; cd WorktreeCleaner &amp;&amp; ./scripts/build_app.sh --universal --dmg</code>
+          <button class="btn btn-primary" type="button" id="copy-btn">Copy Command</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="https://github.com/isdou/WorktreeCleaner">GitHub</a>
+          
+          <a class="btn btn-ghost" href="../llms.txt">llms.txt</a>
+          <a class="btn btn-ghost" href="https://isdou.dev/">isdou.dev</a>
+        </div>
+
+        
+      </section>
+
+      <section id="features">
+        <h2>4-Layer Safety Guardrails</h2>
+        <p class="section-lead">A calm, reversible workflow: Recall Context → Inspect Risk → Slim / Push / Backup → Move to Trash.</p>
+        <div class="cards-3">
+          <article class="card"><h3>Auto-Discovery &amp; Orphan Reconciliation</h3><p>Scans common dev roots plus ~/.codex/worktrees, ~/.claude/worktrees, ~/.cursor/worktrees, and ~/.trae-cn/worktrees — catching broken worktrees and .git-less leftovers missed by git worktree list.</p></article>
+          <article class="card"><h3>&quot;What Changed&quot; Context Recall</h3><p>Reads Codex (state_5.sqlite, read-only) and Claude Code (projects/*.jsonl) task titles alongside base-branch diffs, git cherry squash/rebase merge equivalence, and GitHub PR status.</p></article>
+          <article class="card"><h3>Process Locks, .env Guard &amp; Cache Slimming</h3><p>Blocks removal while live processes hold cwd (lsof), protects ignored .env/*.pem/*.sqlite files with one-click backup, and lets you slim node_modules/.next/.build without touching source files.</p></article>
+        </div>
+      </section>
+
+      <section id="specs">
+        <h2>Safety Classification &amp; MCP Tools</h2>
+        <p class="section-lead">Available as an Apple-notarized Universal macOS app and a bundled Antigravity SEP-1865 MCP App plugin.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tier / MCP Tool</th><th>Criteria / Capability</th><th>Default Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>🟢 Safe</td><td>Clean tree merged into default branch (including squash/rebase or merged PR), past cooldown</td><td>Eligible for Select All Safe</td></tr>
+              <tr><td>🟠 Review</td><td>Clean tree not yet merged, within 24h freshness window, or unpushed commits</td><td>Manual review before removal</td></tr>
+              <tr><td>🔴 Active / Dirty</td><td>Uncommitted edits, untracked files, or active process holding cwd (lsof)</td><td>One-click Commit &amp; Push or Auto-Commit Backup</td></tr>
+              <tr><td>⚪ Ghost</td><td>Stale Git worktree metadata whose physical folder no longer exists</td><td>One-click git worktree prune</td></tr>
+              <tr><td>MCP: scan_worktrees / open_worktree_cleaner</td><td>Inspect worktrees, view diffs, and reclaim disk space directly inside Antigravity</td><td>Inline cards + interactive side-pane MCP App</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>Install (macOS 14+)</h2>
+        <p class="section-lead">Developer ID signed and Apple-notarized Universal binary (Apple Silicon &amp; Intel), or build from Swift 6 source.</p>
+        <div class="card">
+          <h3>Option 1: Download Notarized Release (recommended)</h3><div class="code-block">open https://github.com/isdou/WorktreeCleaner/releases/latest</div>
+          <h3>Option 2: Build from Source (Xcode 16+ / Swift 6.0+)</h3><div class="code-block">git clone https://github.com/isdou/WorktreeCleaner.git
+cd WorktreeCleaner
+swift test &amp;&amp; ./scripts/build_app.sh --universal --dmg</div>
+          <p>Inside Antigravity, ask: &quot;Open Worktree Cleaner to inspect and clean up my stale Git worktrees.&quot;</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <article class="faq-item"><h3>Is cleanup reversible?</h3><p>Yes. Removed local worktrees are moved to macOS Trash (never irreversible rm -rf) and pruned cleanly; remote branch deletion is opt-in and excludes protected branches.</p></article>
+          <article class="faq-item"><h3>Can I reclaim disk space without deleting active branches?</h3><p>Yes. &quot;Slim Build Caches Only&quot; moves node_modules, .next, .build, target, DerivedData, and .venv to Trash while leaving 100% of source files and uncommitted edits untouched.</p></article>
+          <article class="faq-item"><h3>Which AI coding agents are supported?</h3><p>Automatically discovers worktrees from Codex, Claude Code, Cursor, Trae, and Antigravity, plus standard and orphaned Git worktrees.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 <a href="https://isdou.com/">isdou (Chaselyn)</a> · Worktree Cleaner (MIT)</span>
+        <div class="footer-links">
+          <a href="../">中文</a>
+          <a href="https://github.com/isdou/WorktreeCleaner">GitHub</a>
+          
+          <a href="../llms.txt">llms.txt</a>
+          <a href="../llms-full.txt">llms-full.txt</a>
+          <a href="../sitemap.xml">sitemap.xml</a>
+          <a href="https://isdou.dev/">isdou.dev</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('copy-btn');
+      const cmd = document.getElementById('install-cmd')?.textContent?.trim() || '';
+      btn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = 'Copy Command'), 1800);
+        } catch {
+          btn.textContent = 'Copy manually';
+        }
+      });
+    </script>
+  </body>
+</html>
